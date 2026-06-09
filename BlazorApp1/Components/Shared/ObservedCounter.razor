@@ -1,0 +1,11 @@
+@rendermode InteractiveServer
+@implements IDisposable
+@inject ObservedStudentsState ObservedState
+
+<span>Observed: @ObservedState.Count</span>
+
+@code {
+    protected override void OnInitialized() => ObservedState.OnChange += StateHasChanged;
+
+    public void Dispose() => ObservedState.OnChange -= StateHasChanged;
+}

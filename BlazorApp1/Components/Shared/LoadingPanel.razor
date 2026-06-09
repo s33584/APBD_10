@@ -1,0 +1,12 @@
+@if (IsLoading)
+{
+    <div class="text-center p-4">
+        <div class="spinner-border" role="status"></div>
+        <p class="mt-2">@Message</p>
+    </div>
+}
+
+@code {
+    [Parameter] public bool IsLoading { get; set; }
+    [Parameter] public string Message { get; set; } = "Loading...";
+}

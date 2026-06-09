@@ -1,0 +1,66 @@
+@page "/students/create"
+@rendermode InteractiveServer
+@inject StudentsApiClient Api
+@inject NavigationManager Navigation
+
+<PageTitle>Create Student</PageTitle>
+
+<h1>Create Student</h1>
+
+<ApiError Message="@_error" />
+
+<EditForm Model="_model" OnValidSubmit="HandleSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">Index Number</label>
+        <InputText class="form-control" @bind-Value="_model.IndexNumber" />
+        <ValidationMessage For="() => _model.IndexNumber" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">First Name</label>
+        <InputText class="form-control" @bind-Value="_model.FirstName" />
+        <ValidationMessage For="() => _model.FirstName" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Last Name</label>
+        <InputText class="form-control" @bind-Value="_model.LastName" />
+        <ValidationMessage For="() => _model.LastName" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <InputText class="form-control" @bind-Value="_model.Email" />
+        <ValidationMessage For="() => _model.Email" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Semester</label>
+        <InputNumber class="form-control" @bind-Value="_model.Semester" />
+        <ValidationMessage For="() => _model.Semester" />
+    </div>
+
+    <button type="submit" class="btn btn-primary" disabled="@_submitting">Create</button>
+</EditForm>
+
+@code {
+    private readonly CreateStudentModel _model = new();
+    private string? _error;
+    private bool _submitting;
+
+    private async Task HandleSubmit()
+    {
+        _submitting = true;
+        _error = null;
+
+        try
+        {
+            var student = await Api.CreateStudentAsync(_model);
+            Navigation.NavigateTo($"/students/{student.Id}");
+        }
+        catch (Exception ex)
+        {
+            _error = $"Failed to create student: {ex.Message}";
+            _submitting = false;
+        }
+    }
+}
